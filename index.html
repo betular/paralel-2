@@ -1,0 +1,53 @@
+<a-entity id="electric-field-lines">
+  </a-entity>
+
+<a-text value="E" position="0.1 1.2 0" scale="1 1 1" color="red"></a-text>
+
+</a-scene>
+
+<script>
+// Sahne yüklendiğinde okları oluşturan script
+window.addEventListener('load', function () {
+    const linesContainer = document.querySelector('#electric-field-lines');
+    const plateWidth = 1.5; // Plakanın tahmini genişliği
+    const plateHeight = 2.0; // Plakanın tahmini yüksekliği
+    const separation = 0.8; // Plakalar arası mesafe
+    const gridCount = 5; // Kaç sıra/sütun ok olacak
+
+    for (let i = 0; i < gridCount; i++) {
+        for (let j = 0; j < gridCount; j++) {
+            // Y ve Z eksenlerinde okların pozisyonlarını hesapla
+            const y = (i / (gridCount - 1) - 0.5) * plateHeight * 0.8;
+            const z = (j / (gridCount - 1) - 0.5) * plateWidth * 0.8;
+
+            // Her bir ok grubu (entity)
+            const arrowGroup = document.createElement('a-entity');
+            // X ekseninde iki plaka arasına (separation/2) konumlandır
+            arrowGroup.setAttribute('position', ${separation / 2} ${y} ${z});
+            arrowGroup.setAttribute('rotation', '0 0 -90'); // X ekseni boyunca yönlendir
+
+            // Ok Gövdesi (Kırmızı Kutu/Çizgi)
+            const line = document.createElement('a-box');
+            line.setAttribute('width', '0.01'); // Çizgi kalınlığı
+            line.setAttribute('height', separation); // Çizgi uzunluğu (plakalar arası)
+            line.setAttribute('depth', '0.01');
+            line.setAttribute('color', 'red');
+
+            // Ok Ucu (Kırmızı Koni)
+            const tip = document.createElement('a-cone');
+            tip.setAttribute('radius-bottom', '0.03');
+            tip.setAttribute('radius-top', '0');
+            tip.setAttribute('height', '0.15');
+            tip.setAttribute('color', 'red');
+            // Koni ucunu silindirin (gövdenin) sonuna yerleştir
+            tip.setAttribute('position', '0 0.4 0'); // separation/2 + koni yüksekliği
+
+            // Gruba ekle
+            arrowGroup.appendChild(line);
+            arrowGroup.appendChild(tip);
+            // Sahneye ekle
+            linesContainer.appendChild(arrowGroup);
+        }
+    }
+});
+</script>
